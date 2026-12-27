@@ -1,256 +1,78 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b4e">
-  <title>AREA OPERATIONAL KNOWLEDGE CENTER</title>
-  <style>
-    :root{--navy:#102b4e;--blue:#1d4f91;--sky:#eaf2fb;--ink:#172334;--muted:#65758b;--line:#dce4ee;--bg:#f4f7fb;--white:#fff;--green:#16834a;--red:#b42318;--shadow:0 14px 40px rgba(16,43,78,.09)}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
-    button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-    .topbar{background:linear-gradient(120deg,#102b4e,#1d4f91);color:white;padding:18px 22px}
-    .top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-weight:900;letter-spacing:-1px}
-    .brand h1{font-size:15px;line-height:1.3;margin:0;letter-spacing:.3px}.brand p{font-size:11px;color:#d8e6f7;margin:4px 0 0}
-    .top-status{font-size:12px;color:#d8e6f7}
-    main{max-width:1180px;margin:28px auto;padding:0 18px 50px}
-    .hero{background:linear-gradient(120deg,#fff,#edf4fc);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center}
-    .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,38px);margin:10px 0 8px;color:var(--navy)}.hero p{margin:0;color:var(--muted);max-width:650px;line-height:1.6}
-    .hero-mark{font-size:54px;opacity:.85}
-    .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:20px}
-    .panel h3{margin:0 0 8px;color:var(--navy);font-size:19px}.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 18px}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
-    label{font-size:12px;font-weight:700;color:#43536a}input,select{width:100%;border:1px solid #ccd7e4;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
-    input:focus,select:focus{border-color:#4d83c5;box-shadow:0 0 0 3px #1d4f9118}
-    .btn{border:0;border-radius:10px;padding:12px 17px;font-weight:750}.btn-primary{background:var(--blue);color:#fff}.btn-light{background:var(--sky);color:var(--blue)}.btn-danger{background:#fff0ef;color:var(--red)}
-    .btn:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-    .notice{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:14px;background:#f1f5f9;color:#43536a;white-space:pre-wrap}
-    .notice.ok{background:#eaf7ef;color:#12663a}.notice.err{background:#fff0ef;color:#a1261c}.notice.warn{background:#fff8e7;color:#8a5a00}
-    .dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.user-chip{background:var(--sky);color:var(--blue);padding:9px 12px;border-radius:999px;font-size:12px;font-weight:750}
-    .search-row{display:flex;gap:10px;margin:16px 0}.search-row input{flex:1}
-    .empty{border:1px dashed #cbd6e3;border-radius:14px;padding:30px 18px;text-align:center;color:var(--muted);line-height:1.6}
-    .empty strong{display:block;color:var(--navy);margin-bottom:5px}
-    .footer{text-align:center;color:#8794a6;font-size:11px;padding:24px 10px}
-    .spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:650px){.top-inner{align-items:flex-start}.top-status{display:none}.hero{padding:22px}.hero-mark{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.search-row{flex-direction:column}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4e">
+<title>AREA OPERATIONAL KNOWLEDGE CENTER</title>
+<style>
+:root{--navy:#102b4e;--blue:#1d4f91;--sky:#eaf2fb;--ink:#172334;--muted:#65758b;--line:#dce4ee;--bg:#f4f7fb;--white:#fff;--green:#16834a;--red:#b42318;--shadow:0 12px 34px #102b4e12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{background:linear-gradient(120deg,#102b4e,#1d4f91);color:white;padding:17px 22px}.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-weight:900}.brand h1{font-size:15px;line-height:1.3;margin:0}.brand p{font-size:11px;color:#d8e6f7;margin:4px 0 0}.head small{color:#d8e6f7}
+main{max-width:1200px;margin:25px auto;padding:0 18px 45px}.hero{background:linear-gradient(120deg,#fff,#edf4fc);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--blue)}.hero h2{font-size:clamp(25px,4vw,36px);color:var(--navy);margin:9px 0}.hero p{color:var(--muted);margin:0;line-height:1.6}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;margin-top:18px;box-shadow:var(--shadow)}h3{margin:0 0 7px;color:var(--navy)}.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#43536a}input,select{width:100%;padding:12px;border:1px solid #ccd7e4;border-radius:10px;background:#fff}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750}.primary{background:var(--blue);color:white}.soft{background:var(--sky);color:var(--blue)}.danger{background:#fff0ef;color:var(--red)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.notice{padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:13px;background:#f1f5f9;color:#43536a;white-space:pre-wrap}.ok{background:#eaf7ef;color:#12663a}.err{background:#fff0ef;color:#a1261c}
+.dashhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.chip{background:var(--sky);color:var(--blue);padding:9px 12px;border-radius:999px;font-size:12px;font-weight:750}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}.tools input{flex:1;min-width:210px}.tools select{max-width:230px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cat{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;text-align:left;transition:.15s}.cat:hover,.cat.active{border-color:#7da4d2;background:#f2f7fd}.cat .ico{font-size:23px}.cat strong{display:block;color:var(--navy);margin:8px 0 3px}.cat small{color:var(--muted)}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sop-card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}.sop-card h4{margin:0;color:var(--navy);font-size:16px}.sop-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}.meta{font-size:11px;color:#718096}.tag{display:inline-block;padding:5px 8px;border-radius:99px;background:#edf4fc;color:#24558e;font-size:10px;font-weight:800;align-self:flex-start}
+.empty{border:1px dashed #cbd6e3;border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;grid-column:1/-1}
+.viewer{position:fixed;inset:0;background:#07182ddd;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}.viewerbox{background:#fff;border-radius:16px;width:min(900px,100%);max-height:92vh;overflow:auto;padding:18px}.viewerhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.viewer img{display:block;max-width:100%;height:auto;margin:16px auto;border-radius:8px}.viewermsg{background:#f2f5f9;padding:18px;border-radius:10px;color:var(--muted);text-align:center}
+footer{text-align:center;color:#8794a6;font-size:11px;padding:25px}.hidden{display:none!important}
+@media(max-width:760px){.category-grid{grid-template-columns:repeat(2,1fr)}.catalog-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.head small{display:none}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="top-inner">
-    <div class="brand">
-      <div class="logo">AO</div>
-      <div><h1>AREA OPERATIONAL<br>KNOWLEDGE CENTER</h1><p>Operational Learning & SOP Reference Portal</p></div>
-    </div>
-    <div class="top-status">CREW ACCESS PORTAL</div>
-  </div>
-</header>
-
+<header><div class="head"><div class="brand"><div class="logo">AO</div><div><h1>AREA OPERATIONAL<br>KNOWLEDGE CENTER</h1><p>Operational Learning & SOP Reference Portal</p></div></div><small>CREW ACCESS PORTAL</small></div></header>
 <main>
-  <section class="hero">
-    <div><div class="eyebrow">Knowledge • Standard • Excellence</div>
-      <h2>Belajar Standar Operasional,<br>Berikan Pelayanan Terbaik.</h2>
-      <p>Portal referensi pembelajaran operasional area. Akses materi dilakukan melalui perangkat yang telah disetujui Admin.</p>
-    </div><div class="hero-mark">✦</div>
-  </section>
+<section class="hero"><div class="eyebrow">KNOWLEDGE • STANDARD • EXCELLENCE</div><h2>Belajar Standar Operasional,<br>Berikan Pelayanan Terbaik.</h2><p>Portal referensi pembelajaran operasional area. Materi hanya dapat dibuka oleh perangkat yang telah disetujui Admin.</p></section>
 
-  <section id="accessPanel" class="panel">
-    <h3>Permintaan Akses Crew</h3>
-    <p class="sub">Daftarkan perangkat ini satu kali. Admin akan menerima permintaan melalui email. Setelah disetujui, perangkat dapat mengakses portal ini.</p>
-    <div class="form-grid">
-      <div class="field"><label for="crewName">NAMA CREW</label><input id="crewName" maxlength="100" placeholder="Masukkan nama lengkap"></div>
-      <div class="field"><label for="crewStore">STORE</label><input id="crewStore" maxlength="100" placeholder="Contoh: SSS MENTENG"></div>
-    </div>
-    <div class="actions"><button id="requestBtn" class="btn btn-primary" onclick="requestAccess()">Kirim Permintaan Akses</button></div>
-    <div id="accessMessage" class="notice hidden" role="status"></div>
-  </section>
+<section id="accessPanel" class="panel"><h3>Permintaan Akses Crew</h3><p class="sub">Daftarkan perangkat ini satu kali. Admin akan menerima permintaan melalui email.</p>
+<div class="formgrid"><div class="field"><label>NAMA CREW</label><input id="crewName" maxlength="100" placeholder="Masukkan nama lengkap"></div><div class="field"><label>STORE</label><input id="crewStore" maxlength="100" placeholder="Contoh: SSS MENTENG"></div></div>
+<div class="actions"><button id="requestBtn" class="btn primary" onclick="requestAccess()">Kirim Permintaan Akses</button></div><div id="accessMessage" class="notice hidden"></div></section>
 
-  <section id="pendingPanel" class="panel hidden">
-    <h3>Permintaan Sedang Diproses</h3>
-    <p class="sub">Permintaan perangkat sudah tercatat. Halaman ini akan memeriksa status persetujuan secara berkala. Jangan tutup halaman sampai status diperbarui.</p>
-    <div id="pendingMessage" class="notice">Menunggu keputusan Admin...</div>
-    <div class="actions"><button class="btn btn-light" onclick="checkApproval(true)">Periksa Sekarang</button><button class="btn btn-danger" onclick="cancelLocalRequest()">Batalkan sesi di perangkat ini</button></div>
-  </section>
+<section id="pendingPanel" class="panel hidden"><h3>Permintaan Sedang Diproses</h3><p class="sub">Status persetujuan diperiksa otomatis setiap beberapa detik.</p><div id="pendingMessage" class="notice">Menunggu keputusan Admin...</div><div class="actions"><button class="btn soft" onclick="checkApproval(true)">Periksa Sekarang</button></div></section>
 
-  <section id="portalPanel" class="panel hidden">
-    <div class="dashboard-head">
-      <div><div class="eyebrow">CREW PORTAL</div><h3 style="margin-top:7px">Selamat Datang di Knowledge Center</h3><p class="sub" style="margin:7px 0 0">Perangkat ini telah tervalidasi untuk mengakses portal.</p></div>
-      <div id="userChip" class="user-chip">AKSES AKTIF</div>
-    </div>
-    <div class="search-row"><input id="sopSearch" placeholder="Cari judul atau kategori SOP..." oninput="filterPlaceholder()"><button class="btn btn-light" onclick="validateCurrentDevice()">Validasi Ulang</button></div>
-    <div class="empty">
-      <strong>Area materi SOP sedang disiapkan</strong>
-      Gerbang akses perangkat sudah terhubung. Tahap berikutnya adalah menambahkan API pembacaan SOP MASTER dan SOP IMAGES agar daftar materi resmi tampil di sini.
-    </div>
-    <div class="actions"><button class="btn btn-danger" onclick="forgetThisDevice()">Keluar dari perangkat ini</button></div>
-    <div id="portalMessage" class="notice hidden"></div>
-  </section>
-
-  <div class="footer">AREA OPERATIONAL KNOWLEDGE CENTER · Asia/Jakarta</div>
+<section id="portalPanel" class="panel hidden">
+<div class="dashhead"><div><div class="eyebrow">CREW LEARNING PORTAL</div><h3 style="margin-top:6px">Kategori Pembelajaran</h3><p class="sub">Pilih kategori atau cari materi SOP yang dibutuhkan.</p></div><div id="userChip" class="chip">AKSES AKTIF</div></div>
+<div class="tools"><input id="searchInput" placeholder="Cari judul, kategori, atau deskripsi SOP..." oninput="renderCatalog()"><select id="categorySelect" onchange="selectCategory(this.value)"><option value="">Semua kategori</option></select><button class="btn soft" onclick="loadCatalog()">Muat Ulang</button></div>
+<div id="categoryGrid" class="category-grid"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px;flex-wrap:wrap"><h3 id="catalogTitle">Semua Materi SOP</h3><span id="itemCount" class="meta"></span></div>
+<div id="catalogGrid" class="catalog-grid"></div>
+<div id="catalogMessage" class="notice hidden"></div>
+<div class="actions"><button class="btn danger" onclick="forgetDevice()">Keluar dari perangkat ini</button></div>
+</section>
+<footer>AREA OPERATIONAL KNOWLEDGE CENTER · Asia/Jakarta</footer>
 </main>
 
+<div id="viewer" class="viewer hidden" onclick="if(event.target.id==='viewer')closeViewer()"><div class="viewerbox"><div class="viewerhead"><div><div class="eyebrow">REFERENSI SOP</div><h3 id="viewerTitle"></h3><p id="viewerMeta" class="sub"></p></div><button class="btn soft" onclick="closeViewer()">Tutup ✕</button></div><div id="viewerContent"></div></div></div>
+
 <script>
-/*
- * KONFIGURASI WAJIB:
- * Ganti URL di bawah dengan URL Web App Apps Script versi TERBARU
- * setelah kode backend terakhir di-deploy sebagai New version.
- */
-const CONFIG = {
-  API_URL: "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT",
-  POLL_INTERVAL_MS: 5000,
-  STORAGE_KEY: "AOKC_DEVICE_SESSION_V1"
-};
-
-let pollTimer = null;
-let session = loadSession();
-
-function loadSession(){
-  try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "null"); }
-  catch(e){ return null; }
-}
-function saveSession(value){
-  session = value;
-  localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(value));
-}
-function clearSession(){
-  session = null;
-  localStorage.removeItem(CONFIG.STORAGE_KEY);
-}
-function show(id, visible){ document.getElementById(id).classList.toggle("hidden", !visible); }
-function message(id, text, type){
-  const el = document.getElementById(id);
-  el.textContent = text;
-  el.className = "notice " + (type || "");
-  el.classList.remove("hidden");
-}
-function setBusy(button, busy, label){
-  button.disabled = busy;
-  button.innerHTML = busy ? '<span class="spinner"></span>Memproses...' : label;
-}
-function deviceId(){
-  let id = localStorage.getItem("AOKC_DEVICE_ID");
-  if(!id){
-    id = "AOKC-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"-"+Math.random().toString(16).slice(2));
-    localStorage.setItem("AOKC_DEVICE_ID", id);
-  }
-  return id;
-}
-function ensureApi(){
-  if(!CONFIG.API_URL || CONFIG.API_URL.includes("GANTI_DENGAN")){
-    throw new Error("URL Web App Apps Script belum diatur pada CONFIG.API_URL.");
-  }
-}
-async function api(payload){
-  ensureApi();
-  const response = await fetch(CONFIG.API_URL, {
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(payload),
-    redirect:"follow"
-  });
-  if(!response.ok) throw new Error("Koneksi backend gagal (HTTP "+response.status+").");
-  return await response.json();
-}
-
-async function requestAccess(){
-  const btn = document.getElementById("requestBtn");
-  const name = document.getElementById("crewName").value.trim();
-  const store = document.getElementById("crewStore").value.trim();
-  if(!name || !store){ message("accessMessage","Nama crew dan store wajib diisi.","warn"); return; }
-  setBusy(btn,true,"Kirim Permintaan Akses");
-  try{
-    const result = await api({action:"requestAccess",name,store,deviceId:deviceId()});
-    if(!result.ok) throw new Error(result.message || "Permintaan tidak berhasil dikirim.");
-    saveSession({requestId:result.requestId,clientSecret:result.clientSecret,name,store,deviceId:deviceId(),createdAt:Date.now()});
-    show("accessPanel",false); show("pendingPanel",true);
-    message("pendingMessage","Permintaan berhasil dikirim kepada Admin. Status akan diperiksa otomatis.","ok");
-    startPolling();
-  }catch(err){ message("accessMessage",err.message,"err"); }
-  finally{ setBusy(btn,false,"Kirim Permintaan Akses"); }
-}
-
-function startPolling(){
-  stopPolling();
-  checkApproval(false);
-  pollTimer = setInterval(()=>checkApproval(false),CONFIG.POLL_INTERVAL_MS);
-}
-function stopPolling(){ if(pollTimer){clearInterval(pollTimer);pollTimer=null;} }
-
-async function checkApproval(manual){
-  if(!session || !session.requestId || !session.clientSecret) return;
-  const target = document.getElementById("pendingMessage");
-  if(manual) target.textContent = "Memeriksa status permintaan...";
-  try{
-    const result = await api({action:"checkRequest",requestId:session.requestId,clientSecret:session.clientSecret});
-    if(result.status === "MENUNGGU"){
-      target.textContent = "Permintaan masih menunggu persetujuan Admin.";
-      return;
-    }
-    if(result.status === "DISETUJUI" && result.deviceToken){
-      saveSession({...session,deviceToken:result.deviceToken,clientSecret:null,approvedAt:Date.now()});
-      stopPolling();
-      await validateCurrentDevice();
-      return;
-    }
-    if(result.status === "DISETUJUI" && !result.deviceToken){
-      target.textContent = result.message || "Akses sudah disetujui. Token belum tersedia; hubungi Admin untuk pemeriksaan.";
-      return;
-    }
-    if(["DITOLAK","DICABUT"].includes(result.status)){
-      stopPolling(); clearSession();
-      show("pendingPanel",false); show("accessPanel",true);
-      message("accessMessage","Permintaan akses berstatus "+result.status+". Hubungi Admin jika perlu mengajukan kembali.","err");
-      return;
-    }
-    if(!result.ok) throw new Error(result.message || "Status tidak dapat diperiksa.");
-  }catch(err){
-    target.textContent = "Belum dapat terhubung ke backend: "+err.message;
-  }
-}
-
-async function validateCurrentDevice(){
-  if(!session || !session.deviceToken){ show("portalPanel",false);show("accessPanel",true);return; }
-  try{
-    const result = await api({action:"validateDevice",deviceToken:session.deviceToken});
-    if(result.allowed && result.status === "AKTIF"){
-      stopPolling(); show("accessPanel",false);show("pendingPanel",false);show("portalPanel",true);
-      document.getElementById("userChip").textContent = (result.name || session.name || "CREW")+" · "+(result.store || session.store || "STORE");
-      message("portalMessage","Perangkat tervalidasi. Akses aktif.","ok");
-    }else{
-      clearSession();stopPolling();show("portalPanel",false);show("pendingPanel",false);show("accessPanel",true);
-      message("accessMessage","Akses perangkat tidak aktif ("+(result.status || "TIDAK VALID")+"). Hubungi Admin.","err");
-    }
-  }catch(err){
-    message("portalMessage","Validasi gagal: "+err.message,"err");
-  }
-}
-
-function cancelLocalRequest(){
-  stopPolling(); clearSession(); show("pendingPanel",false); show("accessPanel",true);
-  message("accessMessage","Sesi permintaan di perangkat ini dibersihkan. Jika request sebelumnya masih menunggu, Admin tetap perlu menanganinya.","warn");
-}
-function forgetThisDevice(){
-  if(!confirm("Keluar dari portal pada perangkat ini? Token lokal akan dihapus. Akses di database tidak otomatis dicabut.")) return;
-  clearSession(); stopPolling(); show("portalPanel",false); show("pendingPanel",false); show("accessPanel",true);
-}
-function filterPlaceholder(){
-  // Pencarian materi akan diaktifkan saat API katalog SOP ditambahkan.
-}
-
-async function boot(){
-  if(!session){show("accessPanel",true);return;}
-  if(session.deviceToken){
-    show("accessPanel",false);show("pendingPanel",false);show("portalPanel",true);
-    await validateCurrentDevice();
-  }else if(session.requestId && session.clientSecret){
-    show("accessPanel",false);show("pendingPanel",true);startPolling();
-  }else{
-    clearSession();show("accessPanel",true);
-  }
-}
+const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbzSTbzjl2Ihs_bMBbEVRIIQrz3E5Nz_EhTQ3u6tOM4Mgu-rP_hC1lFPmJANA0mReEgB-g/exec",STORAGE_KEY:"AOKC_DEVICE_SESSION_V1",POLL_MS:5000};
+let session=null, pollTimer=null, catalog=[], selectedCategory="";
+const categoryIcons={"Frontliner":"👥","Kitchen":"👨‍🍳","Service":"🤝","Hygiene":"✨","Food Safety":"🛡️","Operational":"📋"};
+function loadSession(){try{return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)||"null")}catch(e){return null}}
+function saveSession(v){session=v;localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(v))}
+function clearSession(){session=null;localStorage.removeItem(CONFIG.STORAGE_KEY)}
+function deviceId(){let v=localStorage.getItem("AOKC_DEVICE_ID");if(!v){v="AOKC-"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random());localStorage.setItem("AOKC_DEVICE_ID",v)}return v}
+function show(id,on){document.getElementById(id).classList.toggle("hidden",!on)}
+function note(id,text,type=""){const e=document.getElementById(id);e.textContent=text;e.className="notice "+type}
+function ensureApi(){if(!CONFIG.API_URL||CONFIG.API_URL.includes("GANTI_DENGAN"))throw Error("URL Web App Apps Script belum diisi pada CONFIG.API_URL.")}
+async function api(data){ensureApi();const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow"});if(!r.ok)throw Error("Backend merespons HTTP "+r.status);return r.json()}
+async function requestAccess(){const n=document.getElementById("crewName").value.trim(),s=document.getElementById("crewStore").value.trim();if(!n||!s){note("accessMessage","Nama crew dan store wajib diisi.","err");return}const b=document.getElementById("requestBtn");b.disabled=true;b.textContent="Mengirim...";try{const r=await api({action:"requestAccess",name:n,store:s,deviceId:deviceId()});if(!r.ok)throw Error(r.message);saveSession({requestId:r.requestId,clientSecret:r.clientSecret,name:n,store:s,deviceId:deviceId()});show("accessPanel",false);show("pendingPanel",true);note("pendingMessage","Permintaan terkirim. Menunggu persetujuan Admin.");startPolling()}catch(e){note("accessMessage",e.message,"err")}finally{b.disabled=false;b.textContent="Kirim Permintaan Akses"}}
+function startPolling(){stopPolling();checkApproval(false);pollTimer=setInterval(()=>checkApproval(false),CONFIG.POLL_MS)}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}}
+async function checkApproval(manual){if(!session?.requestId||!session?.clientSecret)return;try{const r=await api({action:"checkRequest",requestId:session.requestId,clientSecret:session.clientSecret});if(r.status==="MENUNGGU"){note("pendingMessage","Permintaan masih menunggu persetujuan Admin.");return}if(r.status==="DISETUJUI"&&r.deviceToken){saveSession({...session,deviceToken:r.deviceToken,clientSecret:null});stopPolling();await validateAndEnter();return}if(r.status==="DISETUJUI"){note("pendingMessage",r.message||"Akses disetujui, token belum diterima. Hubungi Admin.");return}if(["DITOLAK","DICABUT"].includes(r.status)){stopPolling();clearSession();show("pendingPanel",false);show("accessPanel",true);note("accessMessage","Permintaan berstatus "+r.status+". Hubungi Admin.","err");return}if(!r.ok)throw Error(r.message)}catch(e){note("pendingMessage","Belum dapat memeriksa status: "+e.message)}}
+async function validateAndEnter(){if(!session?.deviceToken)return;const r=await api({action:"validateDevice",deviceToken:session.deviceToken});if(!r.allowed||r.status!=="AKTIF"){clearSession();show("portalPanel",false);show("accessPanel",true);note("accessMessage","Akses perangkat tidak aktif. Hubungi Admin.","err");return}show("accessPanel",false);show("pendingPanel",false);show("portalPanel",true);document.getElementById("userChip").textContent=(r.name||session.name)+" · "+(r.store||session.store);await loadCatalog()}
+async function loadCatalog(){if(!session?.deviceToken)return;const el=document.getElementById("catalogGrid");el.innerHTML='<div class="empty">Memuat materi SOP...</div>';try{const r=await api({action:"getCatalog",deviceToken:session.deviceToken});if(!r.ok||!r.allowed)throw Error(r.message||"Akses katalog ditolak.");catalog=r.items||[];populateCategories(r.categories||[]);renderCategories();renderCatalog();note("catalogMessage",catalog.length+" materi SOP berhasil dimuat.","ok")}catch(e){el.innerHTML='<div class="empty">Katalog belum dapat dimuat.</div>';note("catalogMessage",e.message,"err")}}
+function populateCategories(categories){const s=document.getElementById("categorySelect"),old=s.value;s.innerHTML='<option value="">Semua kategori</option>'+categories.map(c=>'<option value="'+escapeAttr(c)+'">'+escapeHtml(c)+'</option>').join("");s.value=categories.includes(old)?old:""}
+function renderCategories(){const cats=[...new Set(catalog.map(x=>x.category||"Lainnya"))];const grid=document.getElementById("categoryGrid");grid.innerHTML=cats.length?cats.map(c=>'<button class="cat '+(selectedCategory===c?'active':'')+'" onclick="selectCategory('+JSON.stringify(c).replace(/</g,"\\u003c")+')"><span class="ico">'+(categoryIcons[c]||"📘")+'</span><strong>'+escapeHtml(c)+'</strong><small>'+catalog.filter(x=>(x.category||"Lainnya")===c).length+' materi tersedia</small></button>').join(""):'<div class="empty">Belum ada kategori SOP aktif.</div>'}
+function selectCategory(c){selectedCategory=c;document.getElementById("categorySelect").value=c;renderCategories();renderCatalog()}
+function renderCatalog(){const q=document.getElementById("searchInput").value.trim().toLowerCase();const items=catalog.filter(x=>(!selectedCategory||(x.category||"Lainnya")===selectedCategory)&&[x.title,x.category,x.description].join(" ").toLowerCase().includes(q));document.getElementById("catalogTitle").textContent=selectedCategory||"Semua Materi SOP";document.getElementById("itemCount").textContent=items.length+" materi";document.getElementById("catalogGrid").innerHTML=items.length?items.map((x,i)=>'<article class="sop-card"><span class="tag">'+escapeHtml(x.category||"Lainnya")+'</span><h4>'+escapeHtml(x.title)+'</h4><p>'+escapeHtml(x.description||"Tidak ada deskripsi.")+'</p><div class="meta">Revisi: '+escapeHtml(x.revision||"-")+' · Berlaku: '+escapeHtml(x.effectiveDate||"-")+'</div><div class="actions"><button class="btn primary" onclick="openSop('+i+','+JSON.stringify(x.id).replace(/</g,"\\u003c")+')">Buka Materi</button></div></article>').join(""):'<div class="empty">Tidak ada materi yang cocok. Coba kata kunci atau kategori lain.</div>'}
+function openSop(index,id){const x=catalog.find(v=>v.id===id);if(!x)return;document.getElementById("viewerTitle").textContent=x.title;document.getElementById("viewerMeta").textContent=(x.category||"")+(x.revision?" · Revisi "+x.revision:"")+(x.effectiveDate?" · Berlaku "+x.effectiveDate:"");const c=document.getElementById("viewerContent");if(!x.images?.length){c.innerHTML='<div class="viewermsg">Belum ada gambar SOP aktif untuk materi ini.</div>'}else{c.innerHTML=x.images.map(im=>im.dataUrl?'<figure><img src="'+im.dataUrl+'" alt="'+escapeAttr(im.caption||x.title)+'"><figcaption class="meta">'+escapeHtml(im.caption||"")+'</figcaption></figure>':'<div class="viewermsg">Gambar '+escapeHtml(im.name||"SOP")+(im.tooLarge?" melebihi batas ukuran 2 MB.":" tidak tersedia.")+'</div>').join("")}show("viewer",true)}
+function closeViewer(){show("viewer",false);document.getElementById("viewerContent").innerHTML=""}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(v){return escapeHtml(v)}
+async function forgetDevice(){if(!confirm("Hapus token dari browser ini? Ini tidak mencabut perangkat di database."))return;clearSession();stopPolling();show("portalPanel",false);show("accessPanel",true)}
+async function boot(){session=loadSession();if(!session){show("accessPanel",true);return}if(session.deviceToken){show("accessPanel",false);show("portalPanel",true);try{await validateAndEnter()}catch(e){note("catalogMessage","Validasi gagal: "+e.message,"err")}}else if(session.requestId&&session.clientSecret){show("accessPanel",false);show("pendingPanel",true);startPolling()}else{clearSession();show("accessPanel",true)}}
 boot();
 </script>
-</body>
-</html>
-
+</body></html>
