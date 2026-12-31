@@ -44,7 +44,7 @@ footer{text-align:center;color:#8794a6;font-size:11px;padding:25px}.hidden{displ
 <div id="adminPanel" class="viewer hidden"><div class="viewerbox" style="max-width:620px"><div class="viewerhead"><div><div class="eyebrow">ADMIN PANEL</div><h3>Upload Gambar SOP</h3><p class="sub">Pilih gambar dan judul SOP tujuan. Sistem akan menyimpan serta menghubungkannya otomatis.</p></div><button class="btn soft" onclick="closeAdminPanel()">Keluar ✕</button></div><div class="field"><label>Gambar SOP (JPG, PNG, WEBP · Maks. 2 MB)</label><input id="sopImageFile" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="field" style="margin-top:12px"><label>Judul SOP tujuan</label><select id="adminSopSelect"><option value="">Pilih judul SOP</option></select></div><div class="field" style="margin-top:12px"><label>Keterangan gambar (opsional)</label><input id="sopImageCaption" maxlength="250" placeholder="Contoh: Halaman 1 - Standar Grooming"></div><div class="actions"><button class="btn primary" onclick="uploadSopImage()">Upload Gambar SOP</button></div><div id="adminUploadMessage" class="notice hidden"></div></div></div>
 
 <script>
-const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbzSTbzjl2Ihs_bMBbEVRIIQrz3E5Nz_EhTQ3u6tOM4Mgu-rP_hC1lFPmJANA0mReEgB-g/exec"};
+const CONFIG={API_URL:"https://script.google.com/macros/s/AKfycbyymOCfdYsHBeRFyvm8aKGkQxeSxPVVyHWYw0hW-JOtoOJRNpPzzhLoA7EXZAt9Ar6R/exec"};
 let catalog=[], selectedCategory="";
 const categoryIcons={"Frontliner":"👥","Kitchen":"👨‍🍳","Service":"🤝","Hygiene":"✨","Food Safety":"🛡️","Operational":"📋"};
 function show(id,on){document.getElementById(id).classList.toggle("hidden",!on)}
