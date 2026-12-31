@@ -51,16 +51,67 @@ function show(id,on){document.getElementById(id).classList.toggle("hidden",!on)}
 function note(id,text,type=""){const e=document.getElementById(id);e.textContent=text;e.className="notice "+type}
 function ensureApi(){if(!CONFIG.API_URL||CONFIG.API_URL.includes("GANTI_DENGAN"))throw Error("URL Web App Apps Script belum diisi pada CONFIG.API_URL.")}
 async function api(data){ensureApi();const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow"});if(!r.ok)throw Error("Backend merespons HTTP "+r.status);return r.json()}
-async function loadCatalog(){const el=document.getElementById("catalogGrid");el.innerHTML='<div class="empty">Memuat materi SOP...</div>';try{const r=await api({action:"getCatalog"});if(!r.ok)throw Error(r.message||"Katalog belum dapat dimuat.");catalog=r.items||[];populateCategories(r.categories||[]);renderCategories();renderCatalog();note("catalogMessage",catalog.length+" materi SOP berhasil dimuat.","ok")}catch(e){el.innerHTML='<div class="empty">Katalog belum dapat dimuat.</div>';note("catalogMessage",e.message,"err")}}
+async function loadCatalog(){const el=document.getElementById("catalogGrid");el.innerHTML='<div class="empty">Memuat materi SOP...</div>';try{const r=await api({action:"getCatalog",refresh:true});if(!r.ok)throw Error(r.message||"Katalog belum dapat dimuat.");catalog=r.items||[];populateCategories([...new Set((r.items||[]).map(x=>String(x.category||"Lainnya").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id")));renderCategories();renderCatalog();note("catalogMessage",catalog.length+" materi SOP berhasil dimuat.","ok")}catch(e){el.innerHTML='<div class="empty">Katalog belum dapat dimuat.</div>';note("catalogMessage",e.message,"err")}}
 function populateCategories(categories){const s=document.getElementById("categorySelect"),old=s.value;s.innerHTML='<option value="">Semua kategori</option>'+categories.map(c=>'<option value="'+escapeAttr(c)+'">'+escapeHtml(c)+'</option>').join("");s.value=categories.includes(old)?old:""}
 function renderCategories(){const cats=[...new Set(catalog.map(x=>x.category||"Lainnya"))];const grid=document.getElementById("categoryGrid");grid.innerHTML=cats.length?cats.map(c=>'<button type="button" class="cat '+(selectedCategory===c?'active':'')+'" data-category="'+escapeAttr(c)+'"><span class="ico">'+(categoryIcons[c]||"📘")+'</span><strong>'+escapeHtml(c)+'</strong><small>'+catalog.filter(x=>(x.category||"Lainnya")===c).length+' materi tersedia</small></button>').join(""):'<div class="empty">Belum ada kategori SOP aktif.</div>';grid.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>selectCategory(btn.dataset.category)))}
 function selectCategory(c){selectedCategory=c;document.getElementById("categorySelect").value=c;renderCategories();renderCatalog()}
 function renderCatalog(){const q=document.getElementById("searchInput").value.trim().toLowerCase();const items=catalog.filter(x=>(!selectedCategory||(x.category||"Lainnya")===selectedCategory)&&[x.title,x.category,x.description].join(" ").toLowerCase().includes(q));document.getElementById("catalogTitle").textContent=selectedCategory||"Semua Materi SOP";document.getElementById("itemCount").textContent=items.length+" materi";const grid=document.getElementById("catalogGrid");grid.innerHTML=items.length?items.map(x=>'<article class="sop-card"><span class="tag">'+escapeHtml(x.category||"Lainnya")+'</span><h4>'+escapeHtml(x.title)+'</h4><p>'+escapeHtml(x.description||"Tidak ada deskripsi.")+'</p><div class="meta">Revisi: '+escapeHtml(x.revision||"-")+' · Berlaku: '+escapeHtml(x.effectiveDate||"-")+'</div><div class="actions"><button type="button" class="btn primary" data-open-sop="'+escapeAttr(x.id)+'">Buka Materi</button></div></article>').join(""):'<div class="empty">Tidak ada materi yang cocok. Coba kata kunci atau kategori lain.</div>';grid.querySelectorAll("[data-open-sop]").forEach(btn=>btn.addEventListener("click",()=>openSop(btn.dataset.openSop)))}
 let activeSop=null, activeMenuKey=null;
-async function openSop(id){const x=catalog.find(v=>String(v.id)===String(id));if(!x){note("catalogMessage","Materi tidak ditemukan. Muat ulang katalog dan coba kembali.","err");return;}activeSop={...x,images:[]};activeMenuKey=null;document.getElementById("viewerTitle").textContent=x.title;document.getElementById("viewerMeta").textContent=(x.category||"")+(x.revision?" · Revisi "+x.revision:"")+(x.effectiveDate?" · Berlaku "+x.effectiveDate:"");document.getElementById("viewerContent").innerHTML='<div class="viewermsg">Memuat gambar materi SOP...</div>';show("viewer",true);try{const r=await api({action:"getSopImages",sopId:x.id});if(!r.ok)throw Error(r.message||"Gambar SOP gagal dimuat.");if(!activeSop||String(activeSop.id)!==String(id))return;activeSop.images=r.images||[];renderSopMenus()}catch(e){document.getElementById("viewerContent").innerHTML='<div class="viewermsg">'+escapeHtml(e.message||"Gambar SOP gagal dimuat.")+'</div>'}}
-function getSopMenus(){if(!activeSop||!Array.isArray(activeSop.images))return[];const groups=new Map();activeSop.images.forEach((im,index)=>{const label=String(im.caption||"").trim()||("Menu "+(index+1));const key=label.toLocaleLowerCase("id-ID");if(!groups.has(key))groups.set(key,{key,label,images:[]});groups.get(key).images.push(im)});return Array.from(groups.values())}
-function renderSopMenus(){const c=document.getElementById("viewerContent");const menus=getSopMenus();if(!activeSop?.images?.length){c.innerHTML='<div class="viewermsg">Belum ada gambar SOP aktif untuk materi ini.</div>';return;}c.innerHTML='<p class="sub">Pilih nama menu untuk melihat gambar atau screenshot petunjuknya.</p><div class="menu-grid">'+menus.map((m,i)=>'<button type="button" class="menu-card" data-menu-key="'+escapeAttr(m.key)+'"><span>'+escapeHtml(m.label)+'</span><span aria-hidden="true">›</span></button>').join("")+'</div>';c.querySelectorAll("[data-menu-key]").forEach(btn=>btn.addEventListener("click",()=>openSopMenu(btn.dataset.menuKey)))}
-function openSopMenu(key){activeMenuKey=key;const menu=getSopMenus().find(m=>m.key===key);if(!menu)return;const c=document.getElementById("viewerContent");c.innerHTML='<div class="back-row"><button type="button" class="btn soft" id="backToMenus">← Kembali ke daftar menu</button><strong>'+escapeHtml(menu.label)+'</strong></div>'+menu.images.map((im,i)=>im.dataUrl?'<figure><img src="'+im.dataUrl+'" alt="'+escapeAttr(menu.label)+'"><figcaption class="meta">'+(menu.images.length>1?'Halaman '+(i+1):escapeHtml(menu.label))+'</figcaption></figure>':'<div class="viewermsg">Gambar '+escapeHtml(im.name||menu.label)+(im.tooLarge?' melebihi batas ukuran 2 MB.':' tidak tersedia.')+'</div>').join("");document.getElementById("backToMenus").addEventListener("click",renderSopMenus)}
+const sopImageCache=new Map();
+async function openSop(id){
+ const x=catalog.find(v=>String(v.id)===String(id));
+ if(!x){note("catalogMessage","Materi tidak ditemukan. Muat ulang katalog dan coba kembali.","err");return;}
+ activeSop={...x,images:[]};activeMenuKey=null;
+ document.getElementById("viewerTitle").textContent=x.title;
+ document.getElementById("viewerMeta").textContent=(x.category||"")+(x.revision?" · Revisi "+x.revision:"")+(x.effectiveDate?" · Berlaku "+x.effectiveDate:"");
+ document.getElementById("viewerContent").innerHTML='<div class="viewermsg">Memuat daftar menu...</div>';
+ show("viewer",true);
+ try{
+  const r=await api({action:"getSopImages",sopId:x.id});
+  if(!r.ok)throw Error(r.message||"Daftar menu SOP gagal dimuat.");
+  if(!activeSop||String(activeSop.id)!==String(id))return;
+  activeSop.images=r.images||[];renderSopMenus();
+ }catch(e){document.getElementById("viewerContent").innerHTML='<div class="viewermsg">'+escapeHtml(e.message||"Daftar menu gagal dimuat.")+'</div>'}
+}
+function getSopMenus(){
+ if(!activeSop||!Array.isArray(activeSop.images))return[];
+ const groups=new Map();
+ activeSop.images.forEach((im,index)=>{
+  const label=String(im.caption||"").trim()||("Menu "+(index+1)),key=label.toLocaleLowerCase("id-ID");
+  if(!groups.has(key))groups.set(key,{key,label,images:[]});
+  groups.get(key).images.push(im);
+ });
+ return Array.from(groups.values());
+}
+function renderSopMenus(){
+ const c=document.getElementById("viewerContent"),menus=getSopMenus();
+ if(!activeSop?.images?.length){c.innerHTML='<div class="viewermsg">Belum ada gambar SOP aktif untuk materi ini.</div>';return;}
+ c.innerHTML='<p class="sub">Pilih nama menu untuk memuat gambar yang diperlukan.</p><div class="menu-grid">'+
+ menus.map(m=>'<button type="button" class="menu-card" data-menu-key="'+escapeAttr(m.key)+'"><span>'+escapeHtml(m.label)+'</span><span aria-hidden="true">›</span></button>').join("")+'</div>';
+ c.querySelectorAll("[data-menu-key]").forEach(btn=>btn.addEventListener("click",()=>openSopMenu(btn.dataset.menuKey)));
+}
+async function openSopMenu(key){
+ activeMenuKey=key;const menu=getSopMenus().find(m=>m.key===key);
+ if(!menu||!activeSop)return;
+ const sopId=activeSop.id,c=document.getElementById("viewerContent");
+ c.innerHTML='<div class="back-row"><button type="button" class="btn soft" id="backToMenus">← Kembali ke daftar menu</button><strong>'+escapeHtml(menu.label)+'</strong></div>'+
+ menu.images.map((im,i)=>'<div class="viewermsg" id="imgload-'+i+'">Memuat gambar '+(i+1)+'...</div>').join("");
+ document.getElementById("backToMenus").addEventListener("click",renderSopMenus);
+ await Promise.all(menu.images.map(async(im,i)=>{
+  try{
+   let result=sopImageCache.get(String(im.id));
+   if(!result){result=await api({action:"getSopImage",sopId:sopId,imageId:im.id});if(result&&result.ok)sopImageCache.set(String(im.id),result);}
+   if(!activeSop||String(activeSop.id)!==String(sopId)||activeMenuKey!==key)return;
+   const holder=document.getElementById("imgload-"+i);if(!holder)return;
+   if(result.tooLarge){holder.textContent=(im.name||menu.label)+" melebihi batas ukuran 2 MB.";return;}
+   if(!result.dataUrl)throw Error("Gambar tidak tersedia.");
+   const figure=document.createElement("figure"),image=document.createElement("img"),caption=document.createElement("figcaption");
+   image.loading="lazy";image.decoding="async";image.src=result.dataUrl;image.alt=menu.label;
+   caption.className="meta";caption.textContent=menu.images.length>1?"Halaman "+(i+1):menu.label;
+   figure.appendChild(image);figure.appendChild(caption);holder.replaceWith(figure);
+  }catch(err){const holder=document.getElementById("imgload-"+i);if(holder)holder.textContent="Gambar "+(im.name||menu.label)+" gagal dimuat: "+(err.message||"Kesalahan koneksi.");}
+ }));
+}
 function closeViewer(){show("viewer",false);document.getElementById("viewerContent").innerHTML="";activeSop=null;activeMenuKey=null}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escapeAttr(v){return escapeHtml(v)}
@@ -69,7 +120,7 @@ let adminToken='';
 function openAdminLogin(){document.getElementById('adminPinInput').value='';document.getElementById('adminLoginMessage').className='notice hidden';show('adminLoginModal',true)}
 function closeAdminLogin(){show('adminLoginModal',false)}
 function closeAdminPanel(){adminToken='';show('adminPanel',false)}
-async function adminLogin(){const pin=document.getElementById('adminPinInput').value.trim();const msg=document.getElementById('adminLoginMessage');msg.className='notice';msg.textContent='Memeriksa PIN...';try{const r=await api({action:'adminLogin',pin});if(!r.ok)throw Error(r.message||'PIN tidak valid.');adminToken=r.adminToken;msg.textContent='Mengambil daftar SOP terbaru...';const cr=await api({action:'getCatalog'});if(!cr.ok)throw Error(cr.message||'Daftar SOP gagal dimuat.');catalog=Array.isArray(cr.items)?cr.items:[];populateCategories(cr.categories||[]);renderCategories();renderCatalog();closeAdminLogin();const s=document.getElementById('adminSopSelect');s.innerHTML='<option value="">Pilih judul SOP</option>'+catalog.map(x=>'<option value="'+escapeAttr(x.id)+'">'+escapeHtml(x.title)+' ('+escapeHtml(x.category)+')</option>').join('');document.getElementById('adminUploadMessage').className='notice hidden';show('adminPanel',true);if(!catalog.length){const um=document.getElementById('adminUploadMessage');um.className='notice err';um.textContent='Daftar SOP aktif belum diterima backend. Periksa status AKTIF pada kolom H di SOP MASTER.'}}catch(e){msg.className='notice err';msg.textContent=e.message}}
+async function adminLogin(){const pin=document.getElementById('adminPinInput').value.trim();const msg=document.getElementById('adminLoginMessage');msg.className='notice';msg.textContent='Memeriksa PIN...';try{const r=await api({action:'adminLogin',pin});if(!r.ok)throw Error(r.message||'PIN tidak valid.');adminToken=r.adminToken;msg.textContent='Mengambil daftar SOP terbaru...';const cr=await api({action:'getCatalog',refresh:true});if(!cr.ok)throw Error(cr.message||'Daftar SOP gagal dimuat.');catalog=Array.isArray(cr.items)?cr.items:[];populateCategories([...new Set((cr.items||[]).map(x=>String(x.category||"Lainnya").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id")));renderCategories();renderCatalog();closeAdminLogin();const s=document.getElementById('adminSopSelect');s.innerHTML='<option value="">Pilih judul SOP</option>'+catalog.map(x=>'<option value="'+escapeAttr(x.id)+'">'+escapeHtml(x.title)+' ('+escapeHtml(x.category)+')</option>').join('');document.getElementById('adminUploadMessage').className='notice hidden';show('adminPanel',true);if(!catalog.length){const um=document.getElementById('adminUploadMessage');um.className='notice err';um.textContent='Daftar SOP aktif belum diterima backend. Periksa status AKTIF pada kolom H di SOP MASTER.'}}catch(e){msg.className='notice err';msg.textContent=e.message}}
 async function uploadSopImage(){const file=document.getElementById('sopImageFile').files[0];const sopId=document.getElementById('adminSopSelect').value;const msg=document.getElementById('adminUploadMessage');if(!file||!sopId){msg.className='notice err';msg.textContent='Pilih gambar dan judul SOP terlebih dahulu.';return}if(file.size>2*1024*1024){msg.className='notice err';msg.textContent='Ukuran gambar maksimal 2 MB.';return}msg.className='notice';msg.textContent='Mengunggah gambar...';try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Gagal membaca file gambar.'));reader.readAsDataURL(file)});const base64=String(dataUrl).split(',')[1];const r=await api({action:'uploadSopImage',adminToken:adminToken,sopId:sopId,fileName:file.name,mimeType:file.type,base64:base64,caption:document.getElementById('sopImageCaption').value});if(!r.ok)throw Error(r.message||'Upload gagal.');msg.className='notice ok';msg.textContent=r.message;document.getElementById('sopImageFile').value='';document.getElementById('sopImageCaption').value='';await loadCatalog()}catch(e){msg.className='notice err';msg.textContent=e.message}}
 
 loadCatalog();
